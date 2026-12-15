@@ -1,0 +1,5 @@
+fast-plate-ocr[onnx]==1.1.0
+rapidocr==3.10.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pypdfium2==5.15.2

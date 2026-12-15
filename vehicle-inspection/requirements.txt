@@ -1,0 +1,6 @@
+ultralytics==8.4.236
+open-image-models==0.6.0
+onnxruntime==1.32.0
+lap==0.5.14
+remotezip==0.12.6
+pypdfium2==5.15.2
