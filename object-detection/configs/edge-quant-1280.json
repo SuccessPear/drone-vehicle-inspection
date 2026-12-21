@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "name": "yolo11n-ft@1280-pytorch-fp32",
+      "weights": "yolo11n-obb-dv640.pt",
+      "training": "DOTA v1 pretrained + 20 ep DroneVehicle RGB train @640 (single vehicle class)",
+      "image_size": 1280
+    },
+    {
+      "name": "yolo11n-ft@1280-trt-fp16",
+      "weights": "yolo11n-obb-dv640@1280-fp16.engine",
+      "training": "DOTA v1 pretrained + 20 ep DroneVehicle RGB train @640 (single vehicle class); TensorRT FP16",
+      "image_size": 1280
+    },
+    {
+      "name": "yolo11n-ft@1280-trt-int8",
+      "weights": "yolo11n-obb-dv640@1280-int8.engine",
+      "training": "DOTA v1 pretrained + 20 ep DroneVehicle RGB train @640 (single vehicle class); TensorRT INT8",
+      "image_size": 1280
+    }
+  ],
+  "datasets": [
+    "data/dronevehicle-val-all/manifest.json"
+  ],
+  "prediction_classes": [
+    "vehicle"
+  ],
+  "image_size": 640,
+  "confidence_floor": 0.001,
+  "report_confidence": 0.25,
+  "nms_iou": 0.7,
+  "max_detections": 1000,
+  "save_images": 6,
+  "device": "auto"
+}

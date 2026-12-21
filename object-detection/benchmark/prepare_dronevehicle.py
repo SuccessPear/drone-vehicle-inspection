@@ -35,14 +35,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--limit', type=int, default=128)
     parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--name', default='dronevehicle', help='Manifest/data folder name under data/')
     args = parser.parse_args()
     if args.limit < 1:
         parser.error('--limit must be positive')
     archive = download(URL, ROOT / 'data/raw/dronevehicle-val.zip')
     if digest(archive) != SHA256:
         raise ValueError('Archive SHA256 differs from pinned mirror LFS digest')
-    destination = ROOT / 'data/dronevehicle/images'
-    labels = ROOT / 'data/dronevehicle/labels'
+    destination = ROOT / 'data' / args.name / 'images'
+    labels = ROOT / 'data' / args.name / 'labels'
     destination.mkdir(parents=True, exist_ok=True)
     labels.mkdir(parents=True, exist_ok=True)
     eligible, excluded = {}, Counter()
@@ -88,7 +89,7 @@ def main():
         'target': 'car, truck, bus, van, freight car merged to road vehicle',
         'limitations': 'Subset, not official benchmark protocol. Excludes whole images containing horizontal boxes or degenerate polygons. Includes day/night imagery; original 100px white borders retained, coordinates unchanged. Visual spot checks do not guarantee annotation completeness.',
     }
-    save_manifest('dronevehicle', records, metadata)
+    save_manifest(args.name, records, metadata)
     print('Eligible:', len(eligible), 'Excluded:', dict(excluded), flush=True)
     print('Targets:', dict(Counter(o['source_class'] for r in records for o in r['objects'])), flush=True)
 
