@@ -33,6 +33,15 @@ result = model.predict('frame.jpg', imgsz=640, conf=0.25)[0]
 polygons = result.obb.xyxyxyxy                   # 4-corner oriented boxes
 ```
 
+**Compare all models on one image** with [`compare.py`](compare.py). It writes a grid image plus one full-size overlay per model, and prints each model's count and time:
+
+```bash
+pip install ultralytics opencv-python
+python compare.py frame.jpg                         # every .pt/.onnx in this folder -> frame_compare.jpg
+python compare.py frame.jpg --imgsz 1280 --output out/result.jpg
+python compare.py frame.jpg --models yolo11n-obb-dv640.pt yolo26n-obb-dv640.pt
+```
+
 The box's long axis is undirected (180° ambiguous). It is not a heading.
 
 **On a Jetson:** build a TensorRT engine on the device itself. Engines are tied to the GPU and the TensorRT version.
