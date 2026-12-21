@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "name": "yolo11n-obb-dv@640",
+      "weights": "yolo11n-obb-dv640.pt",
+      "training": "DOTA v1 pretrained + 20 ep DroneVehicle RGB train @640 (single vehicle class)",
+      "image_size": 640
+    },
+    {
+      "name": "yolo11n-obb-dv@832",
+      "weights": "yolo11n-obb-dv640.pt",
+      "training": "DOTA v1 pretrained + 20 ep DroneVehicle RGB train @640 (single vehicle class)",
+      "image_size": 832
+    }
+  ],
+  "datasets": [
+    "data/dronevehicle-val-all/manifest.json",
+    "data/vedai/manifest.json"
+  ],
+  "prediction_classes": [
+    "vehicle"
+  ],
+  "image_size": 640,
+  "confidence_floor": 0.001,
+  "report_confidence": 0.25,
+  "nms_iou": 0.7,
+  "max_detections": 1000,
+  "save_images": 12,
+  "device": "auto"
+}
